@@ -1,0 +1,57 @@
+:root {
+  --bg: #faf5ff;
+  --surface: #ffffff;
+  --surface-hover: #f5f3ff;
+  --border: #ede9fe;
+  --text: #37304a;
+  --muted: #7c6f92;
+  --accent: #9333ea;
+  --accent-muted: #c4b5fd;
+  --accent-dim: #7c3aed;
+  --accent-on-btn: #ffffff;
+  --danger: #db2777;
+  --danger-soft: #fce7f3;
+  --radius: 12px;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  font-family: "DM Sans", system-ui, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text);
+  background-color: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  min-height: 100vh;
+  background: linear-gradient(
+    165deg,
+    #fefce8 0%,
+    #fdf4ff 38%,
+    #ecfeff 100%
+  );
+  background-attachment: fixed;
+}
+
+#root {
+  min-height: 100dvh;
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}

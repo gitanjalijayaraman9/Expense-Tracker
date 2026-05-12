@@ -1,0 +1,345 @@
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 1rem 1rem calc(1rem + var(--safe-bottom));
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.banner {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  line-height: 1.4;
+}
+
+.banner.warn {
+  background: #fef9c3;
+  border-color: #fde68a;
+  color: #854d0e;
+}
+
+.banner.error {
+  background: #ffe4e6;
+  border-color: #fda4af;
+  color: #9f1239;
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.date-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.date-nav button {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.625rem 0.875rem;
+  font-weight: 500;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.date-nav button:hover {
+  background: var(--surface-hover);
+}
+
+.date-nav button:active {
+  transform: scale(0.98);
+}
+
+.date-nav .spacer {
+  flex: 1;
+  min-width: 0;
+}
+
+.date-label {
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+  width: 100%;
+  order: 3;
+}
+
+.date-nav input[type="date"] {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem;
+  min-height: 44px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.total-card {
+  background: linear-gradient(
+    135deg,
+    #fce7f3 0%,
+    #fae8ff 45%,
+    #e0f2fe 100%
+  );
+  border: 1px solid #f9d9eb;
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: 0 1px 3px rgba(147, 51, 234, 0.06);
+}
+
+.totals-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.25rem;
+  align-items: start;
+}
+
+.total-block-month {
+  text-align: right;
+}
+
+.total-block-month .label {
+  text-align: right;
+}
+
+.total-card .label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+
+.total-card .amount {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
+.total-card .amount-month {
+  font-size: 1.35rem;
+  color: #5b4d6f;
+}
+
+@media (max-width: 360px) {
+  .totals-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .total-block-month {
+    text-align: left;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(147, 51, 234, 0.12);
+  }
+
+  .total-block-month .label {
+    text-align: left;
+  }
+}
+
+.total-card .hint {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
+
+.sheet-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.section-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 0;
+}
+
+.sheet-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.expense-sheet {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(124, 58, 237, 0.05);
+}
+
+.sheet-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(5.25rem, max-content) minmax(3rem, max-content);
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  padding: 0.65rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sheet-row:last-child {
+  border-bottom: none;
+}
+
+.sheet-head {
+  background: rgba(167, 139, 250, 0.12);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.sheet-cell-desc {
+  min-width: 0;
+}
+
+.sheet-cell-amt {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.sheet-cell-act {
+  display: flex;
+  justify-content: center;
+}
+
+.sheet-desc-text {
+  display: block;
+  font-weight: 500;
+  word-break: break-word;
+  line-height: 1.35;
+}
+
+.sheet-meta {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+
+.sheet-remove {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 1.25rem;
+  line-height: 1;
+  touch-action: manipulation;
+}
+
+.sheet-remove:hover {
+  background: var(--danger-soft);
+}
+
+.sheet-row-add {
+  background: rgba(253, 242, 248, 0.85);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.sheet-row-add input[type="text"],
+.sheet-row-add input[type="number"] {
+  width: 100%;
+  background: #fffefb;
+  color: var(--text);
+  border: 1px solid #f3e8ff;
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+  min-height: 44px;
+  font-size: 0.9375rem;
+}
+
+.sheet-cell-amt-input input {
+  text-align: right;
+}
+
+.sheet-row-add input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sheet-add-btn {
+  min-height: 2.75rem;
+  padding: 0 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #a78bfa 0%, var(--accent-dim) 100%);
+  color: var(--accent-on-btn);
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  border-radius: 10px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  touch-action: manipulation;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(124, 58, 237, 0.2);
+}
+
+.sheet-add-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.sheet-add-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.sheet-empty-hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.loading {
+  color: var(--muted);
+  text-align: center;
+  padding: 2rem;
+}
+
+@media (min-width: 400px) {
+  .date-label {
+    order: 0;
+    width: auto;
+    flex: 1;
+    text-align: center;
+  }
+}
