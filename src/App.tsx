@@ -9,6 +9,7 @@ import {
 } from "./lib/expenseApi";
 import { isSupabaseConfigured } from "./lib/supabase";
 import type { Expense } from "./types";
+import { ExportPdfCard } from "./ExportPdfCard";
 
 function formatMoney(n: number): string {
   return n.toLocaleString("en-IN", {
@@ -288,6 +289,8 @@ export default function App() {
           <p className="sheet-empty-hint">No entries yet — use the row below.</p>
         )}
       </section>
+
+      <ExportPdfCard />
     </div>
   );
 }

@@ -134,6 +134,49 @@ export async function fetchTotalForMonth(year: number, month: number): Promise<n
   return sum;
 }
 
+/** All expenses with `expense_date` between `startIso` and `endIso` (inclusive), sorted by date then time. */
+export async function fetchExpensesForDateRange(
+  startIso: string,
+  endIso: string
+): Promise<Expense[]> {
+  if (startIso > endIso) {
+    throw new Error("Start date must be on or before end date.");
+  }
+
+  if (isSupabaseConfigured && supabase) {
+    await ensureAuth();
+    const { data, error } = await supabase
+      .from("expenses")
+      .select("id, expense_date, amount, description, created_at")
+      .gte("expense_date", startIso)
+      .lte("expense_date", endIso)
+      .order("expense_date", { ascending: true })
+      .order("created_at", { ascending: true });
+    if (error) throw error;
+    return (data ?? []).map((row) => ({
+      id: row.id,
+      expense_date: row.expense_date,
+      amount: Number(row.amount),
+      description: row.description ?? "",
+      created_at: row.created_at,
+    }));
+  }
+
+  const store = readLocal();
+  const rows: Expense[] = [];
+  for (const [dateKey, list] of Object.entries(store)) {
+    if (dateKey >= startIso && dateKey <= endIso) {
+      rows.push(...list);
+    }
+  }
+  rows.sort((a, b) =>
+    a.expense_date === b.expense_date
+      ? (a.created_at ?? "").localeCompare(b.created_at ?? "")
+      : a.expense_date.localeCompare(b.expense_date)
+  );
+  return rows;
+}
+
 export async function deleteExpense(id: string, expenseDate: string): Promise<void> {
   if (isSupabaseConfigured && supabase) {
     await ensureAuth();

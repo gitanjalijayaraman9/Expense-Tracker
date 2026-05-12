@@ -329,6 +329,115 @@ h1 {
   text-align: center;
 }
 
+.export-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1rem 1.1rem;
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgba(124, 58, 237, 0.05);
+}
+
+.export-intro {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.export-fieldset {
+  border: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+}
+
+.export-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.export-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.export-radio input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent-dim);
+}
+
+.export-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 0.65rem;
+}
+
+.export-range-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-bottom: 0.25rem;
+}
+
+.export-range-row .export-label {
+  margin-bottom: 0;
+}
+
+.export-input {
+  background: #fffefb;
+  color: var(--text);
+  border: 1px solid #f3e8ff;
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+  min-height: 44px;
+  font-size: 0.9375rem;
+}
+
+.export-input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.export-msg {
+  margin: 0 0 0.65rem;
+  font-size: 0.8125rem;
+  color: #9f1239;
+}
+
+.export-btn {
+  width: 100%;
+  margin-top: 0.25rem;
+  min-height: 48px;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--accent-on-btn);
+  background: linear-gradient(180deg, #a78bfa 0%, var(--accent-dim) 100%);
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  box-shadow: 0 1px 2px rgba(124, 58, 237, 0.2);
+  touch-action: manipulation;
+}
+
+.export-btn:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.export-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 .loading {
   color: var(--muted);
   text-align: center;
