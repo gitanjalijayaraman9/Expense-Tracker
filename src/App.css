@@ -194,7 +194,7 @@ h1 {
 
 .sheet-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(5.25rem, max-content) minmax(3rem, max-content);
+  grid-template-columns: minmax(0, 1fr) minmax(5.25rem, max-content) minmax(5rem, max-content);
   gap: 0.5rem 0.75rem;
   align-items: center;
   padding: 0.65rem 0.75rem;
@@ -228,9 +228,8 @@ h1 {
   white-space: nowrap;
 }
 
-.sheet-cell-act {
-  display: flex;
-  justify-content: center;
+.sheet-cell-amt-input input {
+  text-align: right;
 }
 
 .sheet-desc-text {
@@ -247,6 +246,19 @@ h1 {
   margin-top: 0.2rem;
 }
 
+.sheet-cell-act {
+  display: flex;
+  justify-content: center;
+}
+
+.sheet-cell-act-pair {
+  gap: 0.35rem;
+  justify-content: flex-end;
+}
+
+.sheet-edit,
+.sheet-save,
+.sheet-cancel,
 .sheet-remove {
   width: 2.25rem;
   height: 2.25rem;
@@ -255,24 +267,64 @@ h1 {
   align-items: center;
   justify-content: center;
   background: transparent;
-  color: var(--danger);
   border: 1px solid var(--border);
   border-radius: 8px;
-  font-size: 1.25rem;
+  font-size: 1.05rem;
   line-height: 1;
   touch-action: manipulation;
 }
 
-.sheet-remove:hover {
+.sheet-edit {
+  color: var(--accent-dim);
+}
+
+.sheet-edit:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.sheet-save {
+  color: #15803d;
+  border-color: #bbf7d0;
+  background: #f0fdf4;
+  font-weight: 700;
+}
+
+.sheet-save:hover:not(:disabled) {
+  filter: brightness(0.97);
+}
+
+.sheet-cancel {
+  color: var(--muted);
+}
+
+.sheet-cancel:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.sheet-remove {
+  color: var(--danger);
+}
+
+.sheet-edit:disabled,
+.sheet-save:disabled,
+.sheet-cancel:disabled,
+.sheet-remove:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sheet-remove:hover:not(:disabled) {
   background: var(--danger-soft);
 }
 
-.sheet-row-add {
-  background: rgba(253, 242, 248, 0.85);
+.sheet-row-edit {
+  background: rgba(245, 243, 255, 0.9);
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
 }
 
+.sheet-row-edit input[type="text"],
+.sheet-row-edit input[type="number"],
 .sheet-row-add input[type="text"],
 .sheet-row-add input[type="number"] {
   width: 100%;
@@ -285,13 +337,16 @@ h1 {
   font-size: 0.9375rem;
 }
 
-.sheet-cell-amt-input input {
-  text-align: right;
-}
-
+.sheet-row-edit input:focus,
 .sheet-row-add input:focus {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+.sheet-row-add {
+  background: rgba(253, 242, 248, 0.85);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
 }
 
 .sheet-add-btn {

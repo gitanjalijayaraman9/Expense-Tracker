@@ -11,6 +11,7 @@ import {
   deleteExpense,
   fetchExpensesForDate,
   fetchTotalForMonth,
+  updateExpense,
 } from "./lib/expenseApi";
 import { isSupabaseConfigured } from "./lib/supabase";
 import type { Expense } from "./types";
@@ -39,6 +40,11 @@ export default function App() {
   const [descriptionInput, setDescriptionInput] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editDescription, setEditDescription] = useState("");
+  const [editAmount, setEditAmount] = useState("");
+  const [editSaving, setEditSaving] = useState(false);
+
   const [monthTotalSaved, setMonthTotalSaved] = useState(0);
   /** Year-month (`YYYY-MM`) that `monthTotalSaved` belongs to. */
   const [monthTotalKey, setMonthTotalKey] = useState(() =>
@@ -63,6 +69,12 @@ export default function App() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  useEffect(() => {
+    setEditingId(null);
+    setEditDescription("");
+    setEditAmount("");
+  }, [selectedDate]);
 
   const refreshMonthTotal = useCallback(async (yearMonth: string) => {
     const [y, m] = yearMonth.split("-").map(Number);
@@ -154,9 +166,54 @@ export default function App() {
     try {
       await deleteExpense(id, selectedDate);
       setExpenses((prev) => prev.filter((x) => x.id !== id));
+      if (editingId === id) {
+        setEditingId(null);
+        setEditDescription("");
+        setEditAmount("");
+      }
       void refreshMonthTotal(selectedYearMonth);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not delete.");
+    }
+  }
+
+  function startEdit(ex: Expense) {
+    setEditingId(ex.id);
+    setEditDescription(ex.description);
+    setEditAmount(String(ex.amount));
+    setError(null);
+  }
+
+  function cancelEdit() {
+    setEditingId(null);
+    setEditDescription("");
+    setEditAmount("");
+  }
+
+  async function handleSaveEdit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!editingId) return;
+    const n = Number.parseFloat(editAmount.trim());
+    if (!Number.isFinite(n) || n <= 0) {
+      setError("Enter a valid amount greater than zero.");
+      return;
+    }
+    setEditSaving(true);
+    setError(null);
+    try {
+      const updated = await updateExpense(
+        editingId,
+        selectedDate,
+        n,
+        editDescription
+      );
+      setExpenses((prev) => prev.map((x) => (x.id === editingId ? updated : x)));
+      cancelEdit();
+      void refreshMonthTotal(selectedYearMonth);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not update expense.");
+    } finally {
+      setEditSaving(false);
     }
   }
 
@@ -252,74 +309,150 @@ export default function App() {
               <span className="sheet-cell-act" />
             </div>
 
-            {expenses.map((ex) => (
-              <div key={ex.id} className="sheet-row sheet-row-data">
-                <div className="sheet-cell-desc">
-                  <span className="sheet-desc-text">{ex.description || "—"}</span>
-                  {ex.created_at && (
-                    <span className="sheet-meta">
-                      {new Date(ex.created_at).toLocaleTimeString(undefined, {
-                        hour: "numeric",
-                        minute: "2-digit",
-                      })}
-                    </span>
-                  )}
-                </div>
-                <div className="sheet-cell-amt">{formatMoney(ex.amount)}</div>
-                <div className="sheet-cell-act">
-                  <button
-                    type="button"
-                    className="sheet-remove"
-                    onClick={() => void handleDelete(ex.id)}
-                    aria-label={`Remove ${ex.description || "expense"}`}
-                  >
-                    ×
-                  </button>
-                </div>
-              </div>
-            ))}
+                {expenses.map((ex) =>
+                  editingId === ex.id ? (
+                    <form
+                      key={ex.id}
+                      className="sheet-row sheet-row-edit"
+                      onSubmit={(e) => void handleSaveEdit(e)}
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape") {
+                          e.preventDefault();
+                          cancelEdit();
+                        }
+                      }}
+                    >
+                      <div className="sheet-cell-desc">
+                        <label className="sheet-sr-only" htmlFor={`edit-desc-${ex.id}`}>
+                          Description
+                        </label>
+                        <input
+                          id={`edit-desc-${ex.id}`}
+                          type="text"
+                          placeholder="What was it?"
+                          value={editDescription}
+                          onChange={(e) => setEditDescription(e.target.value)}
+                          autoComplete="off"
+                          autoFocus
+                        />
+                      </div>
+                      <div className="sheet-cell-amt sheet-cell-amt-input">
+                        <label className="sheet-sr-only" htmlFor={`edit-amt-${ex.id}`}>
+                          Amount (₹)
+                        </label>
+                        <input
+                          id={`edit-amt-${ex.id}`}
+                          type="number"
+                          inputMode="decimal"
+                          min={0}
+                          step="0.01"
+                          placeholder="0.00"
+                          value={editAmount}
+                          onChange={(e) => setEditAmount(e.target.value)}
+                          autoComplete="off"
+                        />
+                      </div>
+                      <div className="sheet-cell-act sheet-cell-act-pair">
+                        <button
+                          type="submit"
+                          className="sheet-save"
+                          disabled={editSaving || loading}
+                          aria-label={editSaving ? "Saving" : "Save changes"}
+                        >
+                          {editSaving ? "…" : "✓"}
+                        </button>
+                        <button
+                          type="button"
+                          className="sheet-cancel"
+                          onClick={cancelEdit}
+                          disabled={editSaving}
+                          aria-label="Cancel edit"
+                        >
+                          ✕
+                        </button>
+                      </div>
+                    </form>
+                  ) : (
+                    <div key={ex.id} className="sheet-row sheet-row-data">
+                      <div className="sheet-cell-desc">
+                        <span className="sheet-desc-text">{ex.description || "—"}</span>
+                        {ex.created_at && (
+                          <span className="sheet-meta">
+                            {new Date(ex.created_at).toLocaleTimeString(undefined, {
+                              hour: "numeric",
+                              minute: "2-digit",
+                            })}
+                          </span>
+                        )}
+                      </div>
+                      <div className="sheet-cell-amt">{formatMoney(ex.amount)}</div>
+                      <div className="sheet-cell-act sheet-cell-act-pair">
+                        <button
+                          type="button"
+                          className="sheet-edit"
+                          onClick={() => startEdit(ex)}
+                          disabled={editingId !== null}
+                          aria-label={`Edit ${ex.description || "expense"}`}
+                        >
+                          ✎
+                        </button>
+                        <button
+                          type="button"
+                          className="sheet-remove"
+                          onClick={() => void handleDelete(ex.id)}
+                          disabled={editingId !== null}
+                          aria-label={`Remove ${ex.description || "expense"}`}
+                        >
+                          ×
+                        </button>
+                      </div>
+                    </div>
+                  )
+                )}
 
-            <form className="sheet-row sheet-row-add" onSubmit={handleSubmit}>
-              <div className="sheet-cell-desc">
-                <label className="sheet-sr-only" htmlFor="new-desc">
-                  Description
-                </label>
-                <input
-                  id="new-desc"
-                  type="text"
-                  placeholder="What was it?"
-                  value={descriptionInput}
-                  onChange={(e) => setDescriptionInput(e.target.value)}
-                  autoComplete="off"
-                />
-              </div>
-              <div className="sheet-cell-amt sheet-cell-amt-input">
-                <label className="sheet-sr-only" htmlFor="new-amt">
-                  Amount (₹)
-                </label>
-                <input
-                  id="new-amt"
-                  type="number"
-                  inputMode="decimal"
-                  min={0}
-                  step="0.01"
-                  placeholder="0.00"
-                  value={amountInput}
-                  onChange={(e) => setAmountInput(e.target.value)}
-                  autoComplete="off"
-                />
-              </div>
-              <div className="sheet-cell-act">
-                <button
-                  type="submit"
-                  className="sheet-add-btn"
-                  disabled={submitting || loading}
-                  aria-label={submitting ? "Saving" : "Add expense"}
-                >
-                  {submitting ? "…" : "Add"}
-                </button>
-              </div>
-            </form>
+                <form className="sheet-row sheet-row-add" onSubmit={handleSubmit}>
+                  <div className="sheet-cell-desc">
+                    <label className="sheet-sr-only" htmlFor="new-desc">
+                      Description
+                    </label>
+                    <input
+                      id="new-desc"
+                      type="text"
+                      placeholder="What was it?"
+                      value={descriptionInput}
+                      onChange={(e) => setDescriptionInput(e.target.value)}
+                      autoComplete="off"
+                      disabled={editingId !== null}
+                    />
+                  </div>
+                  <div className="sheet-cell-amt sheet-cell-amt-input">
+                    <label className="sheet-sr-only" htmlFor="new-amt">
+                      Amount (₹)
+                    </label>
+                    <input
+                      id="new-amt"
+                      type="number"
+                      inputMode="decimal"
+                      min={0}
+                      step="0.01"
+                      placeholder="0.00"
+                      value={amountInput}
+                      onChange={(e) => setAmountInput(e.target.value)}
+                      autoComplete="off"
+                      disabled={editingId !== null}
+                    />
+                  </div>
+                  <div className="sheet-cell-act">
+                    <button
+                      type="submit"
+                      className="sheet-add-btn"
+                      disabled={submitting || loading || editingId !== null}
+                      aria-label={submitting ? "Saving" : "Add expense"}
+                    >
+                      {submitting ? "…" : "Add"}
+                    </button>
+                  </div>
+                </form>
           </div>
         )}
 

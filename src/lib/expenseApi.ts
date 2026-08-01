@@ -177,6 +177,50 @@ export async function fetchExpensesForDateRange(
   return rows;
 }
 
+export async function updateExpense(
+  id: string,
+  expenseDate: string,
+  amount: number,
+  description: string
+): Promise<Expense> {
+  if (isSupabaseConfigured && supabase) {
+    await ensureAuth();
+    const { data, error } = await supabase
+      .from("expenses")
+      .update({
+        amount,
+        description: description.trim() || null,
+      })
+      .eq("id", id)
+      .select("id, expense_date, amount, description, created_at")
+      .single();
+
+    if (error) throw error;
+    return {
+      id: data.id,
+      expense_date: data.expense_date,
+      amount: Number(data.amount),
+      description: data.description ?? "",
+      created_at: data.created_at,
+    };
+  }
+
+  const store = readLocal();
+  const list = store[expenseDate] ?? [];
+  const idx = list.findIndex((e) => e.id === id);
+  if (idx < 0) throw new Error("Expense not found.");
+  const updated: Expense = {
+    ...list[idx],
+    amount,
+    description: description.trim(),
+  };
+  const next = [...list];
+  next[idx] = updated;
+  store[expenseDate] = next;
+  writeLocal(store);
+  return updated;
+}
+
 export async function deleteExpense(id: string, expenseDate: string): Promise<void> {
   if (isSupabaseConfigured && supabase) {
     await ensureAuth();
