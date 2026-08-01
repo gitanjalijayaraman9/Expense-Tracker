@@ -43,7 +43,7 @@ export function downloadExpensePdf(
   doc.setFontSize(16);
   doc.text("Expense report", 14, 16);
   doc.setFontSize(10);
-  doc.setTextColor(70, 60, 90);
+  doc.setTextColor(60, 90, 110);
   doc.text(periodTitle, 14, 23);
   doc.setTextColor(0, 0, 0);
 
@@ -54,8 +54,8 @@ export function downloadExpensePdf(
     foot: [["", "Total", `₹${formatInrAmount(total)}`]],
     showFoot: "lastPage",
     styles: { fontSize: 9, cellPadding: 2 },
-    headStyles: { fillColor: [124, 58, 237], textColor: 255 },
-    footStyles: { fontStyle: "bold", fillColor: [245, 240, 255], textColor: 40 },
+    headStyles: { fillColor: [61, 143, 209], textColor: 255 },
+    footStyles: { fontStyle: "bold", fillColor: [232, 244, 252], textColor: 40 },
     columnStyles: {
       0: { cellWidth: 30 },
       2: { cellWidth: 34, halign: "right" },
