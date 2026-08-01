@@ -90,14 +90,14 @@ h1 {
 .total-card {
   background: linear-gradient(
     135deg,
-    #fce7f3 0%,
-    #fae8ff 45%,
-    #e0f2fe 100%
+    #e8f4fc 0%,
+    #dbeafe 48%,
+    #cfe8f6 100%
   );
-  border: 1px solid #f9d9eb;
+  border: 1px solid #b6d9ef;
   border-radius: var(--radius);
   padding: 1.25rem;
-  box-shadow: 0 1px 3px rgba(147, 51, 234, 0.06);
+  box-shadow: 0 1px 3px rgba(59, 130, 189, 0.08);
 }
 
 .totals-grid {
@@ -133,7 +133,7 @@ h1 {
 
 .total-card .amount-month {
   font-size: 1.35rem;
-  color: #5b4d6f;
+  color: #3d5a73;
 }
 
 @media (max-width: 360px) {
@@ -145,7 +145,7 @@ h1 {
   .total-block-month {
     text-align: left;
     padding-top: 0.75rem;
-    border-top: 1px solid rgba(147, 51, 234, 0.12);
+    border-top: 1px solid rgba(59, 130, 189, 0.18);
   }
 
   .total-block-month .label {
@@ -189,7 +189,7 @@ h1 {
   border-radius: var(--radius);
   overflow: hidden;
   background: var(--surface);
-  box-shadow: 0 1px 3px rgba(124, 58, 237, 0.05);
+  box-shadow: 0 1px 3px rgba(59, 130, 189, 0.06);
 }
 
 .sheet-row {
@@ -206,7 +206,7 @@ h1 {
 }
 
 .sheet-head {
-  background: rgba(167, 139, 250, 0.12);
+  background: rgba(147, 197, 253, 0.28);
   font-size: 0.6875rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -318,7 +318,7 @@ h1 {
 }
 
 .sheet-row-edit {
-  background: rgba(245, 243, 255, 0.9);
+  background: rgba(224, 242, 254, 0.85);
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
 }
@@ -328,9 +328,9 @@ h1 {
 .sheet-row-add input[type="text"],
 .sheet-row-add input[type="number"] {
   width: 100%;
-  background: #fffefb;
+  background: #f7fbfe;
   color: var(--text);
-  border: 1px solid #f3e8ff;
+  border: 1px solid #cfe3f2;
   border-radius: 8px;
   padding: 0.55rem 0.65rem;
   min-height: 44px;
@@ -344,7 +344,7 @@ h1 {
 }
 
 .sheet-row-add {
-  background: rgba(253, 242, 248, 0.85);
+  background: rgba(219, 234, 254, 0.65);
   padding-top: 0.75rem;
   padding-bottom: 0.75rem;
 }
@@ -355,9 +355,9 @@ h1 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(180deg, #a78bfa 0%, var(--accent-dim) 100%);
+  background: linear-gradient(180deg, #7eb8e8 0%, var(--accent-dim) 100%);
   color: var(--accent-on-btn);
-  border: 1px solid rgba(124, 58, 237, 0.35);
+  border: 1px solid rgba(43, 124, 184, 0.35);
   border-radius: 10px;
   font-size: 0.8125rem;
   font-weight: 700;
@@ -365,7 +365,7 @@ h1 {
   line-height: 1;
   touch-action: manipulation;
   white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(124, 58, 237, 0.2);
+  box-shadow: 0 1px 2px rgba(43, 124, 184, 0.2);
 }
 
 .sheet-add-btn:hover:not(:disabled) {
@@ -389,7 +389,7 @@ h1 {
   border-radius: var(--radius);
   padding: 1rem 1rem 1.1rem;
   background: var(--surface);
-  box-shadow: 0 1px 3px rgba(124, 58, 237, 0.05);
+  box-shadow: 0 1px 3px rgba(59, 130, 189, 0.06);
 }
 
 .export-intro {
@@ -449,9 +449,9 @@ h1 {
 }
 
 .export-input {
-  background: #fffefb;
+  background: #f7fbfe;
   color: var(--text);
-  border: 1px solid #f3e8ff;
+  border: 1px solid #cfe3f2;
   border-radius: 8px;
   padding: 0.55rem 0.65rem;
   min-height: 44px;
@@ -478,9 +478,9 @@ h1 {
   font-weight: 700;
   font-size: 0.9rem;
   color: var(--accent-on-btn);
-  background: linear-gradient(180deg, #a78bfa 0%, var(--accent-dim) 100%);
-  border: 1px solid rgba(124, 58, 237, 0.35);
-  box-shadow: 0 1px 2px rgba(124, 58, 237, 0.2);
+  background: linear-gradient(180deg, #7eb8e8 0%, var(--accent-dim) 100%);
+  border: 1px solid rgba(43, 124, 184, 0.35);
+  box-shadow: 0 1px 2px rgba(43, 124, 184, 0.2);
   touch-action: manipulation;
 }
 

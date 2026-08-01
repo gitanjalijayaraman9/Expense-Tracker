@@ -1,13 +1,13 @@
 :root {
-  --bg: #faf5ff;
+  --bg: #eef6fb;
   --surface: #ffffff;
-  --surface-hover: #f5f3ff;
-  --border: #ede9fe;
-  --text: #37304a;
-  --muted: #7c6f92;
-  --accent: #9333ea;
-  --accent-muted: #c4b5fd;
-  --accent-dim: #7c3aed;
+  --surface-hover: #e8f3fa;
+  --border: #cfe3f2;
+  --text: #243b53;
+  --muted: #627d98;
+  --accent: #3d8fd1;
+  --accent-muted: #a8d4f0;
+  --accent-dim: #2b7cb8;
   --accent-on-btn: #ffffff;
   --danger: #db2777;
   --danger-soft: #fce7f3;
@@ -35,9 +35,9 @@ body {
   min-height: 100vh;
   background: linear-gradient(
     165deg,
-    #fefce8 0%,
-    #fdf4ff 38%,
-    #ecfeff 100%
+    #f5fbff 0%,
+    #e3f2fb 42%,
+    #d4eaf7 100%
   );
   background-attachment: fixed;
 }
