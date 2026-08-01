@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import "./App.css";
-import { addDays, formatDisplayDate, toISODateLocal } from "./lib/dateUtils";
+import {
+  addDays,
+  formatDisplayDate,
+  parseISODateLocal,
+  toISODateLocal,
+} from "./lib/dateUtils";
 import {
   addExpense,
   deleteExpense,
@@ -35,6 +40,12 @@ export default function App() {
   const [submitting, setSubmitting] = useState(false);
 
   const [monthTotalSaved, setMonthTotalSaved] = useState(0);
+  /** Year-month (`YYYY-MM`) that `monthTotalSaved` belongs to. */
+  const [monthTotalKey, setMonthTotalKey] = useState(() =>
+    toISODateLocal(new Date()).slice(0, 7)
+  );
+
+  const selectedYearMonth = selectedDate.slice(0, 7);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -53,19 +64,39 @@ export default function App() {
     void load();
   }, [load]);
 
-  const refreshMonthTotal = useCallback(async () => {
-    const d = new Date();
+  const refreshMonthTotal = useCallback(async (yearMonth: string) => {
+    const [y, m] = yearMonth.split("-").map(Number);
+    if (!Number.isFinite(y) || !Number.isFinite(m) || m < 1 || m > 12) return;
     try {
-      const total = await fetchTotalForMonth(d.getFullYear(), d.getMonth() + 1);
+      const total = await fetchTotalForMonth(y, m);
       setMonthTotalSaved(total);
+      setMonthTotalKey(yearMonth);
     } catch {
       /* keep previous month total on failure */
     }
   }, []);
 
   useEffect(() => {
-    void refreshMonthTotal();
-  }, [refreshMonthTotal]);
+    let cancelled = false;
+    const yearMonth = selectedYearMonth;
+    const [y, m] = yearMonth.split("-").map(Number);
+    if (!Number.isFinite(y) || !Number.isFinite(m) || m < 1 || m > 12) return;
+
+    void (async () => {
+      try {
+        const total = await fetchTotalForMonth(y, m);
+        if (cancelled) return;
+        setMonthTotalSaved(total);
+        setMonthTotalKey(yearMonth);
+      } catch {
+        /* keep previous month total on failure */
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedYearMonth]);
 
   const savedTotal = useMemo(() => sumAmounts(expenses), [expenses]);
 
@@ -79,16 +110,23 @@ export default function App() {
   const previewTotal =
     draftAmount === null ? savedTotal : savedTotal + draftAmount;
 
-  const now = new Date();
-  const monthYearMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-  const selectedYearMonth = selectedDate.slice(0, 7);
-
   const monthTotalDisplayed = useMemo(() => {
-    if (selectedYearMonth !== monthYearMonthKey) return monthTotalSaved;
+    // Until the fetched total matches the selected month, show the visible day only
+    // so we never mix another month's sum into the figure.
+    if (monthTotalKey !== selectedYearMonth) return previewTotal;
     return monthTotalSaved - savedTotal + previewTotal;
-  }, [monthTotalSaved, previewTotal, savedTotal, selectedYearMonth, monthYearMonthKey]);
+  }, [
+    monthTotalKey,
+    monthTotalSaved,
+    previewTotal,
+    savedTotal,
+    selectedYearMonth,
+  ]);
 
-  const monthTitle = now.toLocaleString("en-IN", { month: "long", year: "numeric" });
+  const monthTitle = useMemo(() => {
+    const d = parseISODateLocal(`${selectedYearMonth}-01`);
+    return d.toLocaleString("en-IN", { month: "long", year: "numeric" });
+  }, [selectedYearMonth]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -103,7 +141,7 @@ export default function App() {
       setExpenses((prev) => [...prev, created]);
       setAmountInput("");
       setDescriptionInput("");
-      void refreshMonthTotal();
+      void refreshMonthTotal(selectedYearMonth);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not save expense.");
     } finally {
@@ -116,7 +154,7 @@ export default function App() {
     try {
       await deleteExpense(id, selectedDate);
       setExpenses((prev) => prev.filter((x) => x.id !== id));
-      void refreshMonthTotal();
+      void refreshMonthTotal(selectedYearMonth);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not delete.");
     }
