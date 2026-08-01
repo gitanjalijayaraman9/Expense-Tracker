@@ -8,6 +8,30 @@
   gap: 1.25rem;
 }
 
+.app-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.app-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.app-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.app-aside {
+  min-width: 0;
+}
+
 .banner {
   font-size: 0.8125rem;
   color: var(--muted);
@@ -28,13 +52,6 @@
   background: #ffe4e6;
   border-color: #fda4af;
   color: #9f1239;
-}
-
-h1 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin: 0;
-  letter-spacing: -0.02em;
 }
 
 .date-nav {
@@ -450,5 +467,114 @@ h1 {
     width: auto;
     flex: 1;
     text-align: center;
+  }
+}
+
+/* Tablet: wider single column */
+@media (min-width: 640px) {
+  .app {
+    max-width: 640px;
+    padding: 1.5rem 1.5rem calc(1.5rem + var(--safe-bottom));
+    gap: 1.5rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.75rem;
+  }
+
+  .app-body {
+    gap: 1.5rem;
+  }
+
+  .app-primary {
+    gap: 1.5rem;
+  }
+
+  .date-nav input[type="date"] {
+    width: auto;
+    min-width: 10.5rem;
+  }
+
+  .total-card .amount {
+    font-size: 1.85rem;
+  }
+
+  .total-card .amount-month {
+    font-size: 1.5rem;
+  }
+
+  .sheet-row {
+    grid-template-columns: minmax(0, 1fr) minmax(6.5rem, max-content) minmax(3.25rem, max-content);
+    padding: 0.75rem 1rem;
+  }
+}
+
+/* Desktop: tracking + export side by side */
+@media (min-width: 900px) {
+  .app {
+    max-width: 980px;
+    padding: 2rem 2rem calc(2rem + var(--safe-bottom));
+    gap: 1.75rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.85rem;
+  }
+
+  .app-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 320px);
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  .app-aside {
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .date-nav {
+    flex-wrap: nowrap;
+  }
+
+  .date-nav .spacer {
+    flex: 1 1 auto;
+  }
+
+  .date-nav input[type="date"] {
+    width: auto;
+    flex: 0 0 auto;
+  }
+
+  .total-card {
+    padding: 1.5rem 1.75rem;
+  }
+
+  .totals-grid {
+    gap: 1.25rem 2rem;
+  }
+
+  .total-card .amount {
+    font-size: 2rem;
+  }
+
+  .total-card .amount-month {
+    font-size: 1.65rem;
+  }
+
+  .sheet-row-add input[type="text"],
+  .sheet-row-add input[type="number"] {
+    min-height: 42px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .app {
+    max-width: 1080px;
+  }
+
+  .app-body {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 340px);
+    gap: 2rem;
   }
 }
